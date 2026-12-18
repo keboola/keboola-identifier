@@ -15,8 +15,9 @@ Implementations share the same specification and committed test vectors:
 | [Python](python/README.md) | `keboola-identifier` (import `keboola_identifier`) | Python 3.11+ |
 | [JavaScript](javascript/README.md) | `@keboola/identifier` (ESM, TypeScript declarations included) | Node.js 22+ |
 
-Package installation from this checkout is documented below; registry publication
-is separate from implementation.
+The PHP package installs from a tagged release through a Composer VCS repository
+([PHP documentation](php/README.md)). Installation of the other packages from this checkout
+is documented below; registry publication is separate from implementation.
 
 ## Contract and repository layout
 
@@ -26,6 +27,7 @@ implement this contract and are tested against the shared test vectors.
 | Path | Contents |
 |---|---|
 | [SPEC.md](SPEC.md) | Normative KID 1.0-draft grammar, API and entity catalog (§4.3) |
+| [composer.json](composer.json) | Composer manifest that installs the PHP package from a tag |
 | [spec/test-vectors.json](spec/test-vectors.json) | Committed shared test data, including regressions |
 | [php/](php/) | Composer package, examples and tests |
 | [go/](go/) | Go module, example and tests |
