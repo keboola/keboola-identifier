@@ -20,6 +20,17 @@ jobs:
           extensions: dom, mbstring, xml, xmlwriter
           coverage: none
       - run: composer validate --strict
+      - name: Root and php/ manifests agree
+        run: php .github/scripts/compare-composer-manifests.php composer.json php/composer.json
+      - name: Install from the repository root
+        run: |
+          mkdir "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          composer init --no-interaction --name=keboola/identifier-consumer
+          composer config repositories.kid "{\"type\": \"path\", \"url\": \"$GITHUB_WORKSPACE\", \"options\": {\"symlink\": false}}"
+          composer require --no-interaction "keboola/identifier:@dev"
+          php -r 'require "vendor/autoload.php"; echo Keboola\Identifier\Kid::parse("KID:s:project-1")->toString(), PHP_EOL;'
+      - run: composer validate --strict
         working-directory: php
       - run: composer install --no-interaction --prefer-dist
         working-directory: php
