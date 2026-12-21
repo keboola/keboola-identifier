@@ -6,18 +6,14 @@ and its bundled PCRE extension, with no third-party runtime dependencies or buil
 
 ## Installation
 
-The package is not on Packagist. To install a tagged release, add this repository as a
-VCS repository in your application's `composer.json` and require a version:
+The package is on [Packagist](https://packagist.org/packages/keboola/identifier). Install it with:
 
-```json
-{
-  "repositories": [{"type": "vcs", "url": "https://github.com/keboola/keboola-identifier"}],
-  "require": {"keboola/identifier": "^0.2"}
-}
+```sh
+composer require keboola/identifier
 ```
 
 Composer reads the `composer.json` in the repository root, which loads the classes from
-`php/src/`. A tag must be a full version such as `v0.2.0` for a `^` constraint to match it.
+`php/src/`. A release tag must be a full version such as `v0.2.0` for a `^` constraint to match it.
 
 To consume a local checkout, add a path repository that points to the `php/` subdirectory:
 
@@ -32,8 +28,7 @@ Run `composer update keboola/identifier`, then load `vendor/autoload.php`.
 The root `composer.json` exists for installation only; development, tests and the lock file
 stay in `php/`. Both files declare the same name and runtime requirements, and CI fails when
 they differ.
-Package metadata declares `proprietary`; the repository does not include an
-open-source license.
+The package is released under the [MIT license](../LICENSE).
 
 ## Create and read
 

@@ -15,7 +15,7 @@ Implementations share the same specification and committed test vectors:
 | [Python](python/README.md) | `keboola-identifier` (import `keboola_identifier`) | Python 3.11+ |
 | [JavaScript](javascript/README.md) | `@keboola/identifier` (ESM, TypeScript declarations included) | Node.js 22+ |
 
-The PHP package installs from a tagged release through a Composer VCS repository
+The PHP package installs from [Packagist](https://packagist.org/packages/keboola/identifier)
 ([PHP documentation](php/README.md)). Installation of the other packages from this checkout
 is documented below; registry publication is separate from implementation.
 
@@ -129,3 +129,7 @@ substitute its numeric ID, which the library cannot recognize as default.
 The library does not generate IDs, check object existence, enforce parent
 relationships, perform pattern matching, provide strict catalog mode or convert
 authorization URNs. All operations are syntactic and offline.
+
+## License
+
+The repository is released under the [MIT license](LICENSE).
